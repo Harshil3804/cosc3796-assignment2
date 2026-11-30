@@ -1,0 +1,65 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local build products (keep Mario.spec)
+/build/
+/dist/
+*.exe
+*.dll
+*.pyd
+*.pkg
+*.toc
+*.pyz
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Captures, recordings, and non-runtime sample screenshots
+/server/uploads/
+/screenshots/
+/captures/
+/recordings/
+/resources/demo/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.wmv
+
+# Private configuration, tokens, keys, and saved authorization
+.env
+.env.*
+*.dpapi
+session*.json
+credentials*
+token*.txt
+*secret*.txt
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+.ssh/
+
+# Editor, operating-system, and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~

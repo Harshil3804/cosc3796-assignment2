@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Authorized test images</title>
+<h1>Authorized test images</h1>
+<p>Enter the lab token to load images. The gallery refreshes every 30 seconds.</p>
+<input type="password" id="token" aria-label="Lab token"><button id="load">Load gallery</button>
+<p id="status"></p><main id="gallery"></main>
+<script>
+let urls = [];
+async function refresh() {
+  const headers = {Authorization: 'Bearer ' + document.querySelector('#token').value};
+  if (!document.querySelector('#token').value) return;
+  const status = document.querySelector('#status');
+  try {
+    const response = await fetch('/images', {headers});
+    if (!response.ok) throw Error('Access failed: ' + response.status);
+    const names = await response.json();
+    urls.forEach(URL.revokeObjectURL); urls = [];
+    document.querySelector('#gallery').replaceChildren();
+    for (const name of names) {
+      const r = await fetch('/images/' + name, {headers});
+      if (!r.ok) throw Error('Image load failed');
+      const url = URL.createObjectURL(await r.blob()); urls.push(url);
+      const img = document.createElement('img'); img.src = url;
+      img.alt = 'Authorized test image'; img.style.maxWidth = '600px';
+      document.querySelector('#gallery').append(img);
+    }
+    status.textContent = names.length + ' images. Updated ' + new Date().toLocaleTimeString();
+  } catch (error) { status.textContent = error.message; }
+}
+document.querySelector('#load').onclick = refresh;
+setInterval(refresh, 30000);
+</script></html>
